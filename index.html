@@ -9,11 +9,8 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- background:#fff;
- color:#111;
- font-family:Arial,sans-serif;
- padding-bottom:85px;
+ margin:0;background:#fff;color:#111;
+ font-family:Arial,sans-serif;padding-bottom:85px;
 }
 header{padding:15px;background:white}
 .brand{display:flex;align-items:center;gap:12px}
@@ -46,38 +43,41 @@ header{padding:15px;background:white}
  gap:12px;padding:12px;
 }
 .product{
- border:1px solid #ddd;
- border-radius:13px;
- padding:9px;
- min-width:0;
- background:white;
+ border:1px solid #ddd;border-radius:13px;
+ padding:9px;min-width:0;background:white;
 }
 .product-img{
- width:100%;
- aspect-ratio:1/1;
- object-fit:contain;
- background:#fafafa;
+ width:100%;aspect-ratio:1/1;
+ object-fit:contain;background:#fafafa;
  border-radius:9px;
 }
 .product h3{
  font-size:15px;margin:8px 0 4px;
  overflow-wrap:anywhere;
 }
-.price{font-size:18px;font-weight:900;margin:5px 0}
-.stars{
- display:flex;gap:3px;margin:7px 0;
+.price-box{
+ margin:7px 0;
+ padding:8px;
+ background:#f8f8f8;
+ border-radius:9px;
 }
+.price-line{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:4px;margin:4px 0;
+}
+.price-label{font-size:11px;color:#555;font-weight:bold}
+.price-value{font-size:16px;font-weight:900}
+.price-line.ht{border-top:1px solid #ddd;padding-top:7px}
+.stars{display:flex;gap:3px;margin:7px 0}
 .star{
  border:0;background:none;padding:0;
- font-size:23px;color:#ccc;
- cursor:pointer;
+ font-size:23px;color:#ccc;cursor:pointer;
 }
 .star.active{color:#f5ad00}
 .add{
  width:100%;background:#ffc400;
  border:0;border-radius:20px;
- padding:10px 4px;font-weight:bold;
- cursor:pointer;
+ padding:10px 4px;font-weight:bold;cursor:pointer;
 }
 .edit-fields input{
  width:100%;padding:8px;margin:4px 0;
@@ -93,10 +93,9 @@ nav{
  padding:9px 0 7px;z-index:10;
 }
 nav button{
- border:0;background:none;
- display:flex;flex-direction:column;
- align-items:center;gap:3px;
- font-size:13px;font-weight:bold;color:#111;
+ border:0;background:none;display:flex;
+ flex-direction:column;align-items:center;
+ gap:3px;font-size:13px;font-weight:bold;color:#111;
 }
 nav .symbol{font-size:26px}
 nav button.active{color:#0875ed}
@@ -108,6 +107,15 @@ nav button.active{color:#0875ed}
  background:#ffc400;font-weight:bold;
 }
 .empty{text-align:center;padding:35px}
+.cart-item{
+ padding:12px;margin:10px 15px;
+ border:1px solid #ddd;border-radius:10px;
+}
+.cart-item p{margin:6px 0}
+.total-box{
+ margin:15px;padding:14px;
+ background:#f7f7f7;border-radius:12px;
+}
 </style>
 </head>
 
@@ -224,12 +232,18 @@ async function init(){
     id:i,
     name:'Pwodwi '+i,
     price:'',
+    haitiPrice:'',
     image:'',
     ratings:[]
    });
   }
   for(const p of products)await saveProduct(p);
  }
+
+ products.forEach(p=>{
+  if(p.haitiPrice===undefined)p.haitiPrice='';
+ });
+
  products.sort((a,b)=>a.id-b.id);
  render();
 }
@@ -258,9 +272,29 @@ function makeCard(p){
  const title=document.createElement('h3');
  title.textContent=p.name;
 
- const price=document.createElement('div');
- price.className='price';
- price.textContent=p.price?('$'+p.price):'';
+ const priceBox=document.createElement('div');
+ priceBox.className='price-box';
+
+ const usa=document.createElement('div');
+ usa.className='price-line';
+ usa.innerHTML='<span class="price-label">🇺🇸 USA</span>';
+
+ const usaValue=document.createElement('span');
+ usaValue.className='price-value';
+ usaValue.textContent=p.price?'$'+p.price+' USD':'Pa fikse';
+ usa.appendChild(usaValue);
+
+ const haiti=document.createElement('div');
+ haiti.className='price-line ht';
+ haiti.innerHTML='<span class="price-label">🇭🇹 HAITI</span>';
+
+ const haitiValue=document.createElement('span');
+ haitiValue.className='price-value';
+ haitiValue.textContent=p.haitiPrice?
+ Number(p.haitiPrice).toLocaleString('en-US')+' HTG':'Pa fikse';
+ haiti.appendChild(haitiValue);
+
+ priceBox.append(usa,haiti);
 
  const stars=document.createElement('div');
  stars.className='stars';
@@ -295,7 +329,7 @@ function makeCard(p){
   render();
  };
 
- card.append(img,title,price,stars,add,fav);
+ card.append(img,title,priceBox,stars,add,fav);
 
  if(editing){
   const fields=document.createElement('div');
@@ -306,8 +340,16 @@ function makeCard(p){
   name.placeholder='Non pwodwi';
 
   const cost=document.createElement('input');
+  cost.type='number';
+  cost.step='0.01';
   cost.value=p.price;
-  cost.placeholder='Pri';
+  cost.placeholder='USA Price (USD)';
+
+  const haitiCost=document.createElement('input');
+  haitiCost.type='number';
+  haitiCost.step='1';
+  haitiCost.value=p.haitiPrice||'';
+  haitiCost.placeholder='Haiti Price (HTG)';
 
   const upload=document.createElement('input');
   upload.type='file';
@@ -332,14 +374,16 @@ function makeCard(p){
   save.onclick=async()=>{
    p.name=name.value;
    p.price=cost.value;
+   p.haitiPrice=haitiCost.value;
    await saveProduct(p);
    products=await loadProducts();
    render();
   };
 
-  fields.append(name,cost,upload,save);
+  fields.append(name,cost,haitiCost,upload,save);
   card.appendChild(fields);
  }
+
  return card;
 }
 
@@ -358,31 +402,66 @@ function renderFavorites(){
 function renderCart(){
  const box=document.getElementById('cartItems');
  box.innerHTML='';
+
  if(!cart.length){
   box.textContent='Panye ou vid.';
   return;
  }
+
+ let usaTotal=0;
+ let haitiTotal=0;
+
  cart.forEach(id=>{
   const p=products.find(x=>x.id===id);
   if(!p)return;
-  const item=document.createElement('p');
-  item.textContent=p.name+' - $'+p.price;
+
+  usaTotal+=Number(p.price)||0;
+  haitiTotal+=Number(p.haitiPrice)||0;
+
+  const item=document.createElement('div');
+  item.className='cart-item';
+
+  const name=document.createElement('strong');
+  name.textContent=p.name;
+
+  const usa=document.createElement('p');
+  usa.textContent='🇺🇸 USA: $'+(Number(p.price)||0).toFixed(2)+' USD';
+
+  const haiti=document.createElement('p');
+  haiti.textContent='🇭🇹 Haiti: '+(Number(p.haitiPrice)||0).toLocaleString('en-US')+' HTG';
+
+  item.append(name,usa,haiti);
   box.appendChild(item);
  });
- const total=cart.reduce((sum,id)=>{
-  const p=products.find(x=>x.id===id);
-  return sum+(Number(p?.price)||0);
- },0);
- const totalText=document.createElement('h3');
- totalText.textContent='Total: $'+total.toFixed(2);
- box.appendChild(totalText);
+
+ const totalBox=document.createElement('div');
+ totalBox.className='total-box';
+
+ const usaTotalText=document.createElement('h3');
+ usaTotalText.textContent='USA Total: $'+usaTotal.toFixed(2)+' USD';
+
+ const haitiTotalText=document.createElement('h3');
+ haitiTotalText.textContent='Haiti Total: '+haitiTotal.toLocaleString('en-US')+' HTG';
+
+ totalBox.append(usaTotalText,haitiTotalText);
+ box.appendChild(totalBox);
 }
 
 function showPage(page,button){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  document.getElementById(page).classList.add('active');
+
  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+
  if(button)button.classList.add('active');
+ else{
+  const navButtons=document.querySelectorAll('nav button');
+  const pages=['home','cart','favorites','info'];
+  navButtons.forEach((b,i)=>{
+   if(pages[i]===page)b.classList.add('active');
+  });
+ }
+
  if(page==='cart')renderCart();
 }
 
