@@ -17,7 +17,21 @@ header{padding:15px;background:white}
 .logo{font-size:42px}
 .brand h1{font-size:24px;margin:0;font-weight:900}
 .brand p{margin:3px 0;font-size:13px}
-.cart-top{margin-left:auto;font-size:27px;cursor:pointer}
+.cart-top{
+ margin-left:auto;font-size:27px;cursor:pointer;
+ position:relative;
+}
+.cart-count{
+ position:absolute;
+ top:-9px;right:-10px;
+ min-width:19px;height:19px;
+ padding:0 5px;
+ border-radius:20px;
+ background:#e53935;color:white;
+ font-size:12px;font-weight:bold;
+ display:flex;align-items:center;justify-content:center;
+}
+.cart-count.hidden{display:none}
 .search{display:flex;margin-top:14px;gap:5px}
 .search input{
  flex:1;padding:13px;border:1px solid #ccc;
@@ -56,10 +70,8 @@ header{padding:15px;background:white}
  overflow-wrap:anywhere;
 }
 .price-box{
- margin:7px 0;
- padding:8px;
- background:#f8f8f8;
- border-radius:9px;
+ margin:7px 0;padding:8px;
+ background:#f8f8f8;border-radius:9px;
 }
 .price-line{
  display:flex;justify-content:space-between;
@@ -97,7 +109,11 @@ nav button{
  flex-direction:column;align-items:center;
  gap:3px;font-size:13px;font-weight:bold;color:#111;
 }
-nav .symbol{font-size:26px}
+nav .symbol{
+ width:26px;height:26px;
+ display:flex;align-items:center;justify-content:center;
+}
+nav svg{width:24px;height:24px;stroke:currentColor}
 nav button.active{color:#0875ed}
 .page{display:none}
 .page.active{display:block}
@@ -116,6 +132,12 @@ nav button.active{color:#0875ed}
  margin:15px;padding:14px;
  background:#f7f7f7;border-radius:12px;
 }
+.remove-item{
+ display:block;width:100%;margin-top:12px;
+ padding:10px;border:0;border-radius:9px;
+ background:#ffe5e5;color:#c62828;
+ font-weight:bold;cursor:pointer;
+}
 </style>
 </head>
 
@@ -128,7 +150,10 @@ nav button.active{color:#0875ed}
    <h1>El Dorado Depot</h1>
    <p>Matériaux de Constructions & Magic</p>
   </div>
-  <div class="cart-top" onclick="showPage('cart')">🛒</div>
+  <div class="cart-top" onclick="showPage('cart')">
+   🛒
+   <span id="cartCount" class="cart-count hidden">0</span>
+  </div>
  </div>
 
  <div class="search">
@@ -172,16 +197,45 @@ nav button.active{color:#0875ed}
 
 <nav>
  <button class="active" onclick="showPage('home',this)">
-  <span class="symbol">⌂</span>Akèy
+  <span class="symbol">
+   <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m3 10 9-7 9 7"/>
+    <path d="M5 9v12h14V9"/>
+    <path d="M9 21v-7h6v7"/>
+   </svg>
+  </span>
+  Akèy
  </button>
+
  <button onclick="showPage('cart',this)">
-  <span class="symbol">▦</span>Kat Pey
+  <span class="symbol">
+   <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="9" cy="21" r="1"/>
+    <circle cx="20" cy="21" r="1"/>
+    <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/>
+   </svg>
+  </span>
+  Kat Pey
  </button>
+
  <button onclick="showPage('favorites',this)">
-  <span class="symbol">♡</span>Favori
+  <span class="symbol">
+   <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>
+   </svg>
+  </span>
+  Favori
  </button>
+
  <button onclick="showPage('info',this)">
-  <span class="symbol">ⓘ</span>Info
+  <span class="symbol">
+   <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"/>
+    <path d="M12 11v6"/>
+    <path d="M12 7h.01"/>
+   </svg>
+  </span>
+  Info
  </button>
 </nav>
 
@@ -229,12 +283,8 @@ async function init(){
  if(products.length===0){
   for(let i=1;i<=66;i++){
    products.push({
-    id:i,
-    name:'Pwodwi '+i,
-    price:'',
-    haitiPrice:'',
-    image:'',
-    ratings:[]
+    id:i,name:'Pwodwi '+i,
+    price:'',haitiPrice:'',image:'',ratings:[]
    });
   }
   for(const p of products)await saveProduct(p);
@@ -248,6 +298,12 @@ async function init(){
  render();
 }
 
+function updateCartCount(){
+ const badge=document.getElementById('cartCount');
+ badge.textContent=cart.length;
+ badge.classList.toggle('hidden',cart.length===0);
+}
+
 function render(){
  const term=document.getElementById('search').value.toLowerCase();
  const container=document.getElementById('products');
@@ -258,6 +314,7 @@ function render(){
 
  renderFavorites();
  renderCart();
+ updateCartCount();
 }
 
 function makeCard(p){
@@ -318,6 +375,7 @@ function makeCard(p){
  add.onclick=()=>{
   cart.push(p.id);
   renderCart();
+  updateCartCount();
  };
 
  const fav=document.createElement('button');
@@ -399,19 +457,28 @@ function renderFavorites(){
  .forEach(p=>box.appendChild(makeCard(p)));
 }
 
+function removeFromCart(index){
+ cart.splice(index,1);
+ renderCart();
+ updateCartCount();
+}
+
 function renderCart(){
  const box=document.getElementById('cartItems');
  box.innerHTML='';
 
  if(!cart.length){
   box.textContent='Panye ou vid.';
+  box.className='empty';
   return;
  }
+
+ box.className='';
 
  let usaTotal=0;
  let haitiTotal=0;
 
- cart.forEach(id=>{
+ cart.forEach((id,index)=>{
   const p=products.find(x=>x.id===id);
   if(!p)return;
 
@@ -430,7 +497,12 @@ function renderCart(){
   const haiti=document.createElement('p');
   haiti.textContent='🇭🇹 Haiti: '+(Number(p.haitiPrice)||0).toLocaleString('en-US')+' HTG';
 
-  item.append(name,usa,haiti);
+  const remove=document.createElement('button');
+  remove.className='remove-item';
+  remove.textContent='✖ Retire pwodwi sa a';
+  remove.onclick=()=>removeFromCart(index);
+
+  item.append(name,usa,haiti,remove);
   box.appendChild(item);
  });
 
