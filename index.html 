@@ -1,15 +1,13 @@
-
 <!DOCTYPE html>
 <html lang="ht">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Eldorado Shop Lakay - Kategori</title>
+<base href="https://marckensforallgeneration.github.io/El-Dorado-Depo-Konstriksyon-prodwi-Magic/">
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -19,7 +17,6 @@ body {
   padding-bottom: 100px;
 }
 
-/* HEADER */
 .header {
   height: 85px;
   display: flex;
@@ -38,9 +35,7 @@ body {
   font-weight: 900;
 }
 
-.brand-icon {
-  font-size: 38px;
-}
+.brand-icon { font-size: 38px; }
 
 .header-icons {
   display: flex;
@@ -48,10 +43,7 @@ body {
   font-size: 25px;
 }
 
-/* SEARCH */
-.search-area {
-  padding: 18px 20px;
-}
+.search-area { padding: 18px 20px; }
 
 .search {
   width: 100%;
@@ -64,7 +56,6 @@ body {
   background: white;
 }
 
-/* TITLE */
 .heading {
   display: flex;
   align-items: center;
@@ -86,7 +77,6 @@ body {
   font-weight: bold;
 }
 
-/* CATEGORY LIST */
 .categories {
   padding: 0 20px;
   display: flex;
@@ -142,7 +132,6 @@ body {
   font-weight: bold;
 }
 
-/* BOTTOM NAV */
 .bottom-nav {
   position: fixed;
   bottom: 0;
@@ -169,19 +158,12 @@ body {
   padding: 8px;
 }
 
-.nav-item span:first-child {
-  font-size: 25px;
-}
+.nav-item span:first-child { font-size: 25px; }
 
-.nav-item.active {
-  border-bottom: 4px solid black;
-}
+.nav-item.active { border-bottom: 4px solid black; }
 
-/* MOBILE */
 @media(max-width: 420px) {
-  .brand {
-    font-size: 19px;
-  }
+  .brand { font-size: 19px; }
 
   .category {
     min-height: 110px;
@@ -194,13 +176,8 @@ body {
     font-size: 45px;
   }
 
-  .category-name {
-    font-size: 19px;
-  }
-
-  .arrow {
-    font-size: 27px;
-  }
+  .category-name { font-size: 19px; }
+  .arrow { font-size: 27px; }
 }
 </style>
 </head>
