@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eldorado Shop Lakay - Kategori</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #000;
+  font-family: Arial, sans-serif;
+  padding-bottom: 100px;
+}
+
+/* HEADER */
+.header {
+  height: 85px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  border-bottom: 1px solid #ddd;
+  background: white;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 23px;
+  font-weight: 900;
+}
+
+.brand-icon {
+  font-size: 38px;
+}
+
+.header-icons {
+  display: flex;
+  gap: 18px;
+  font-size: 25px;
+}
+
+/* SEARCH */
+.search-area {
+  padding: 18px 20px;
+}
+
+.search {
+  width: 100%;
+  height: 57px;
+  border: 2px solid #000;
+  border-radius: 35px;
+  padding: 0 20px;
+  font-size: 15px;
+  outline: none;
+  background: white;
+}
+
+/* TITLE */
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 0 20px;
+  margin: 10px 0 18px;
+}
+
+.heading h2 {
+  font-size: 32px;
+  margin: 0;
+  font-weight: 900;
+}
+
+.count {
+  background: #eee;
+  border-radius: 25px;
+  padding: 8px 15px;
+  font-weight: bold;
+}
+
+/* CATEGORY LIST */
+.categories {
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.category {
+  width: 100%;
+  min-height: 125px;
+  border: 3px solid #000;
+  border-radius: 25px;
+  display: flex;
+  align-items: center;
+  padding: 8px 15px;
+  gap: 15px;
+  background: white;
+  cursor: pointer;
+  transition: transform .2s, background .2s;
+}
+
+.category:active {
+  transform: scale(.98);
+  background: #f5f5f5;
+}
+
+.category-image {
+  width: 105px;
+  height: 100px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 57px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.category-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.category-name {
+  flex: 1;
+  font-size: 23px;
+  font-weight: 900;
+}
+
+.arrow {
+  font-size: 34px;
+  font-weight: bold;
+}
+
+/* BOTTOM NAV */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 85px;
+  background: white;
+  border-top: 2px solid #ddd;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 100;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: black;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 8px;
+}
+
+.nav-item span:first-child {
+  font-size: 25px;
+}
+
+.nav-item.active {
+  border-bottom: 4px solid black;
+}
+
+/* MOBILE */
+@media(max-width: 420px) {
+  .brand {
+    font-size: 19px;
+  }
+
+  .category {
+    min-height: 110px;
+    padding: 7px 10px;
+  }
+
+  .category-image {
+    width: 85px;
+    height: 85px;
+    font-size: 45px;
+  }
+
+  .category-name {
+    font-size: 19px;
+  }
+
+  .arrow {
+    font-size: 27px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="brand">
+    <span class="brand-icon">🛒</span>
+    <span>Eldorado Shop Lakay</span>
+  </div>
+
+  <div class="header-icons">
+    <span>⌕</span>
+    <span>♙</span>
+    <span>🛒</span>
+  </div>
+</header>
+
+<div class="search-area">
+  <input
+    class="search"
+    id="categorySearch"
+    type="search"
+    placeholder="Chèche yon pwodwi, sèvis, oswa katye..."
+  >
+</div>
+
+<div class="heading">
+  <h2>Kategori</h2>
+  <span class="count" id="categoryCount">8</span>
+</div>
+
+<main class="categories" id="categories">
+
+  <div class="category" data-name="Pwodwi Majik">
+    <div class="category-image">🕯️</div>
+    <div class="category-name">Pwodwi Majik</div>
+    <span class="arrow">›</span>
+  </div>
+
+  <div class="category" data-name="Telefòn">
+    <div class="category-image">📱</div>
+    <div class="category-name">Telefòn</div>
+    <span class="arrow">›</span>
+  </div>
+
+  <div class="category" data-name="Konstriksyon">
+    <div class="category-image">🧱</div>
+    <div class="category-name">Konstriksyon</div>
+    <span class="arrow">›</span>
+  </div>
+
+  <div class="category" data-name="Pano Solèy">
+    <div class="category-image">☀️</div>
+    <div class="category-name">Pano Solèy</div>
+    <span class="arrow">›</span>
+  </div>
+
+  <div class="category" data-name="Batri">
+    <div class="category-image">🔋</div>
+    <div class="category-name">Batri</div>
+    <span class="arrow">›</span>
+  </div>
+
+  <div class="category" data-name="Chajè">
+    <div class="category-image">🔌</div>
+    <div class="category-name">Chajè</div>
+    <span class="arrow">›</span>
+  </div>
+
+  <div class="category" data-name="Laptop">
+    <div class="category-image">💻</div>
+    <div class="category-name">Laptop</div>
+    <span class="arrow">›</span>
+  </div>
+
+  <div class="category" data-name="Elektwonik">
+    <div class="category-image">🎧</div>
+    <div class="category-name">Elektwonik</div>
+    <span class="arrow">›</span>
+  </div>
+
+</main>
+
+<nav class="bottom-nav">
+
+  <a href="index.html" class="nav-item">
+    <span>⌂</span>
+    Akèy
+  </a>
+
+  <a href="kategori.html" class="nav-item active">
+    <span>▦</span>
+    Kategori
+  </a>
+
+  <a href="kat-pey.html" class="nav-item">
+    <span>◆</span>
+    Kat Pey
+  </a>
+
+  <a href="favori.html" class="nav-item">
+    <span>♥</span>
+    Favori
+  </a>
+
+  <a href="info.html" class="nav-item">
+    <span>ⓘ</span>
+    Info
+  </a>
+
+</nav>
+
+<script>
+const search = document.getElementById("categorySearch");
+const categories = document.querySelectorAll(".category");
+const count = document.getElementById("categoryCount");
+
+search.addEventListener("input", function() {
+  const value = this.value.toLowerCase().trim();
+  let visible = 0;
+
+  categories.forEach(category => {
+    const name = category.dataset.name.toLowerCase();
+    const match = name.includes(value);
+
+    category.style.display = match ? "flex" : "none";
+
+    if (match) visible++;
+  });
+
+  count.textContent = visible;
+});
+</script>
+
+</body>
+</html>
