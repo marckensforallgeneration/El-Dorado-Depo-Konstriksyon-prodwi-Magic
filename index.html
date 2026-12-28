@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ht">
 <head>
@@ -6,213 +7,386 @@
 <title>El Dorado Depot</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#fff;
+ color:#111;
+ font-family:Arial,sans-serif;
+ padding-bottom:85px;
 }
-
-body {
-  margin: 0;
-  background: white;
-  color: #171717;
-  font-family: Arial, sans-serif;
-  padding-bottom: 85px;
+header{padding:15px;background:white}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{font-size:42px}
+.brand h1{font-size:24px;margin:0;font-weight:900}
+.brand p{margin:3px 0;font-size:13px}
+.cart-top{margin-left:auto;font-size:27px;cursor:pointer}
+.search{display:flex;margin-top:14px;gap:5px}
+.search input{
+ flex:1;padding:13px;border:1px solid #ccc;
+ border-radius:14px;font-size:16px;
 }
-
-header {
-  padding: 16px 18px;
-  border-bottom: 1px solid #eee;
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.search button,.yellow{
+ background:#ffc400;border:0;border-radius:12px;
+ padding:12px 17px;font-weight:bold;
 }
-
-.logo-upload {
-  width: 92px;
-  height: 82px;
-  flex-shrink: 0;
-  border-right: 1px solid #aaa;
-  padding-right: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
+.hero{
+ margin:0 15px 18px;padding:24px 18px;
+ border-radius:17px;
+ background:linear-gradient(110deg,#d7efff,#fff2cc);
+ min-height:155px;
 }
-
-.logo-upload img {
-  width: 100%;
-  height: 70px;
-  object-fit: contain;
+.hero h2{font-size:30px;margin:0;font-weight:900}
+.hero strong{color:#e9a900}
+.hero p{font-weight:bold}
+.section-title{padding:0 15px;font-size:23px}
+.products{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;padding:12px;
 }
-
-.logo-upload input {
-  display: none;
+.product{
+ border:1px solid #ddd;
+ border-radius:13px;
+ padding:9px;
+ min-width:0;
+ background:white;
 }
-
-.brand {
-  min-width: 0;
+.product-img{
+ width:100%;
+ aspect-ratio:1/1;
+ object-fit:contain;
+ background:#fafafa;
+ border-radius:9px;
 }
-
-.brand h1 {
-  font-family: Georgia, serif;
-  font-size: clamp(21px, 5vw, 30px);
-  margin: 0;
-  font-weight: 900;
-  letter-spacing: -1px;
+.product h3{
+ font-size:15px;margin:8px 0 4px;
+ overflow-wrap:anywhere;
 }
-
-.brand p {
-  font-size: 13px;
-  color: #333;
-  margin: 5px 0 0;
-  font-weight: 600;
+.price{font-size:18px;font-weight:900;margin:5px 0}
+.stars{
+ display:flex;gap:3px;margin:7px 0;
 }
-
-main {
-  padding: 18px;
+.star{
+ border:0;background:none;padding:0;
+ font-size:23px;color:#ccc;
+ cursor:pointer;
 }
-
-h2 {
-  font-size: 22px;
+.star.active{color:#f5ad00}
+.add{
+ width:100%;background:#ffc400;
+ border:0;border-radius:20px;
+ padding:10px 4px;font-weight:bold;
+ cursor:pointer;
 }
-
-.categories {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
+.edit-fields input{
+ width:100%;padding:8px;margin:4px 0;
+ border:1px solid #ccc;border-radius:7px;
 }
-
-.category {
-  border: 2px solid #171717;
-  border-radius: 12px;
-  overflow: hidden;
-  text-decoration: none;
-  color: #171717;
-  background: white;
+.edit-fields{display:none}
+.editing .edit-fields{display:block}
+.upload{font-size:12px;margin:5px 0}
+nav{
+ position:fixed;bottom:0;left:0;right:0;
+ background:white;border-top:1px solid #ddd;
+ display:flex;justify-content:space-around;
+ padding:9px 0 7px;z-index:10;
 }
-
-.category img {
-  width: 100%;
-  height: 125px;
-  object-fit: cover;
-  display: block;
+nav button{
+ border:0;background:none;
+ display:flex;flex-direction:column;
+ align-items:center;gap:3px;
+ font-size:13px;font-weight:bold;color:#111;
 }
-
-.category h3 {
-  padding: 12px;
-  margin: 0;
-  font-size: 16px;
+nav .symbol{font-size:26px}
+nav button.active{color:#0875ed}
+.page{display:none}
+.page.active{display:block}
+.action{
+ margin:10px 15px;padding:12px;
+ border:0;border-radius:10px;
+ background:#ffc400;font-weight:bold;
 }
-
-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  background: white;
-  border-top: 1px solid #ddd;
-  display: flex;
-  justify-content: space-around;
-  padding: 12px 4px;
-}
-
-nav a {
-  text-decoration: none;
-  color: #333;
-  text-align: center;
-  font-size: 12px;
-}
-
-nav span {
-  display: block;
-  font-size: 21px;
-  margin-bottom: 4px;
-}
-
+.empty{text-align:center;padding:35px}
 </style>
 </head>
 
 <body>
 
 <header>
-
-  <label class="logo-upload">
-    <img id="storeLogo"
-      src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 80'%3E%3Crect width='100' height='80' rx='8' fill='%23f3f3f3'/%3E%3Ctext x='50' y='48' font-size='12' text-anchor='middle' fill='%23777'%3ELOGO%3C/text%3E%3C/svg%3E"
-      alt="Logo El Dorado">
-    <input type="file" id="logoInput" accept="image/*">
-  </label>
-
-  <div class="brand">
-    <h1>El Dorado Depot</h1>
-    <p>Matériaux de Constructions & Magic</p>
+ <div class="brand">
+  <div class="logo">🏠</div>
+  <div>
+   <h1>El Dorado Depot</h1>
+   <p>Matériaux de Constructions & Magic</p>
   </div>
+  <div class="cart-top" onclick="showPage('cart')">🛒</div>
+ </div>
 
+ <div class="search">
+  <input id="search" placeholder="Chèche pwodwi..." oninput="render()">
+  <button onclick="render()">🔍</button>
+ </div>
 </header>
 
-<main>
-  <h2>Byenveni nan El Dorado</h2>
-  <p>Nou pa vann materyèl konstriksyon sèlman. Dekouvri tout kategori pwodwi nou yo.</p>
+<div id="home" class="page active">
+ <section class="hero">
+  <h2>Pi bon pwodwi<br><strong>nan pi bon pri !</strong></h2>
+  <p>Bati rèv ou, viv pi byen !</p>
+  <button class="yellow" onclick="document.getElementById('products').scrollIntoView()">Explore kounye a →</button>
+ </section>
 
-  <h2>Kategori nou yo</h2>
+ <h2 class="section-title">Pwodwi Popilè</h2>
 
-  <div class="categories">
+ <button class="action" onclick="toggleEdit()">✏️ Modifye pwodwi yo</button>
+ <div class="products" id="products"></div>
+</div>
 
-    <a class="category" href="#majik">
-      <img src="https://images.unsplash.com/photo-1603006905003-be475563bc59?w=500" alt="Pwodwi Majik">
-      <h3>Pwodwi Majik</h3>
-    </a>
+<div id="cart" class="page">
+ <h2 class="section-title">Kat Pey</h2>
+ <div id="cartItems" class="empty">Panye ou vid.</div>
+</div>
 
-    <a class="category" href="#telefon">
-      <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500" alt="Telefòn">
-      <h3>Telefòn</h3>
-    </a>
+<div id="favorites" class="page">
+ <h2 class="section-title">Favori</h2>
+ <div class="products" id="favoriteItems"></div>
+</div>
 
-    <a class="category" href="#konstriksyon">
-      <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=500" alt="Konstriksyon">
-      <h3>Konstriksyon</h3>
-    </a>
-
-    <a class="category" href="#pano">
-      <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=500" alt="Pano Solèy">
-      <h3>Pano Solèy</h3>
-    </a>
-
-  </div>
-</main>
+<div id="info" class="page">
+ <h2 class="section-title">Enfòmasyon</h2>
+ <div style="padding:15px">
+  <p>El Dorado Depot</p>
+  <p>WhatsApp Message:</p>
+  <p>Telefòn dirèk:</p>
+  <p>Email:</p>
+ </div>
+</div>
 
 <nav>
-  <a href="index.html"><span>⌂</span>Akèy</a>
-  <a href="kategori.html"><span>▦</span>Kategori</a>
-  <a href="kat.html"><span>🛒</span>Kat Pey</a>
-  <a href="favori.html"><span>♡</span>Favori</a>
-  <a href="info.html"><span>ⓘ</span>Info</a>
+ <button class="active" onclick="showPage('home',this)">
+  <span class="symbol">⌂</span>Akèy
+ </button>
+ <button onclick="showPage('cart',this)">
+  <span class="symbol">▦</span>Kat Pey
+ </button>
+ <button onclick="showPage('favorites',this)">
+  <span class="symbol">♡</span>Favori
+ </button>
+ <button onclick="showPage('info',this)">
+  <span class="symbol">ⓘ</span>Info
+ </button>
 </nav>
 
 <script>
-const logoInput = document.getElementById("logoInput");
-const storeLogo = document.getElementById("storeLogo");
+const DB_NAME='ElDoradoStore';
+const STORE='products';
+let db;
+let editing=false;
+let cart=[];
+let favorites=[];
+let products=[];
 
-const savedLogo = localStorage.getItem("elDoradoLogo");
-
-if (savedLogo) {
-  storeLogo.src = savedLogo;
+function openDB(){
+ return new Promise((resolve,reject)=>{
+  const request=indexedDB.open(DB_NAME,1);
+  request.onupgradeneeded=e=>{
+   e.target.result.createObjectStore(STORE,{keyPath:'id'});
+  };
+  request.onsuccess=e=>resolve(e.target.result);
+  request.onerror=()=>reject(request.error);
+ });
 }
 
-logoInput.addEventListener("change", function() {
-  const file = this.files[0];
+async function saveProduct(product){
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction(STORE,'readwrite');
+  tx.objectStore(STORE).put(product);
+  tx.oncomplete=resolve;
+  tx.onerror=()=>reject(tx.error);
+ });
+}
 
-  if (!file) return;
+async function loadProducts(){
+ return new Promise(resolve=>{
+  const tx=db.transaction(STORE,'readonly');
+  const req=tx.objectStore(STORE).getAll();
+  req.onsuccess=()=>resolve(req.result);
+ });
+}
 
-  const reader = new FileReader();
+async function init(){
+ db=await openDB();
+ products=await loadProducts();
 
-  reader.onload = function(event) {
-    storeLogo.src = event.target.result;
-    localStorage.setItem("elDoradoLogo", event.target.result);
+ if(products.length===0){
+  for(let i=1;i<=66;i++){
+   products.push({
+    id:i,
+    name:'Pwodwi '+i,
+    price:'',
+    image:'',
+    ratings:[]
+   });
+  }
+  for(const p of products)await saveProduct(p);
+ }
+ products.sort((a,b)=>a.id-b.id);
+ render();
+}
+
+function render(){
+ const term=document.getElementById('search').value.toLowerCase();
+ const container=document.getElementById('products');
+ container.innerHTML='';
+
+ products.filter(p=>p.name.toLowerCase().includes(term))
+ .forEach(p=>container.appendChild(makeCard(p)));
+
+ renderFavorites();
+ renderCart();
+}
+
+function makeCard(p){
+ const card=document.createElement('div');
+ card.className='product'+(editing?' editing':'');
+
+ const img=document.createElement('img');
+ img.className='product-img';
+ img.src=p.image||'data:image/svg+xml,'+
+ encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><rect width="100%" height="100%" fill="#f5f5f5"/><text x="50%" y="50%" text-anchor="middle" font-size="24" fill="#aaa">Foto</text></svg>');
+
+ const title=document.createElement('h3');
+ title.textContent=p.name;
+
+ const price=document.createElement('div');
+ price.className='price';
+ price.textContent=p.price?('$'+p.price):'';
+
+ const stars=document.createElement('div');
+ stars.className='stars';
+
+ const myRating=Number(localStorage.getItem('rating-'+p.id)||0);
+
+ for(let i=1;i<=5;i++){
+  const star=document.createElement('button');
+  star.className='star'+(i<=myRating?' active':'');
+  star.textContent='★';
+  star.onclick=()=>{
+   localStorage.setItem('rating-'+p.id,i);
+   render();
+  };
+  stars.appendChild(star);
+ }
+
+ const add=document.createElement('button');
+ add.className='add';
+ add.textContent='🛒 Ajoute nan Panye';
+ add.onclick=()=>{
+  cart.push(p.id);
+  renderCart();
+ };
+
+ const fav=document.createElement('button');
+ fav.className='action';
+ fav.textContent=favorites.includes(p.id)?'♥ Favori':'♡ Favori';
+ fav.onclick=()=>{
+  favorites=favorites.includes(p.id)?
+   favorites.filter(x=>x!==p.id):[...favorites,p.id];
+  render();
+ };
+
+ card.append(img,title,price,stars,add,fav);
+
+ if(editing){
+  const fields=document.createElement('div');
+  fields.className='edit-fields';
+
+  const name=document.createElement('input');
+  name.value=p.name;
+  name.placeholder='Non pwodwi';
+
+  const cost=document.createElement('input');
+  cost.value=p.price;
+  cost.placeholder='Pri';
+
+  const upload=document.createElement('input');
+  upload.type='file';
+  upload.accept='image/*';
+  upload.className='upload';
+
+  const save=document.createElement('button');
+  save.className='yellow';
+  save.textContent='Sove';
+
+  upload.onchange=()=>{
+   const file=upload.files[0];
+   if(!file)return;
+   const reader=new FileReader();
+   reader.onload=()=>{
+    p.image=reader.result;
+    saveProduct(p).then(render);
+   };
+   reader.readAsDataURL(file);
   };
 
-  reader.readAsDataURL(file);
-});
-</script>
+  save.onclick=async()=>{
+   p.name=name.value;
+   p.price=cost.value;
+   await saveProduct(p);
+   products=await loadProducts();
+   render();
+  };
 
+  fields.append(name,cost,upload,save);
+  card.appendChild(fields);
+ }
+ return card;
+}
+
+function toggleEdit(){
+ editing=!editing;
+ render();
+}
+
+function renderFavorites(){
+ const box=document.getElementById('favoriteItems');
+ box.innerHTML='';
+ products.filter(p=>favorites.includes(p.id))
+ .forEach(p=>box.appendChild(makeCard(p)));
+}
+
+function renderCart(){
+ const box=document.getElementById('cartItems');
+ box.innerHTML='';
+ if(!cart.length){
+  box.textContent='Panye ou vid.';
+  return;
+ }
+ cart.forEach(id=>{
+  const p=products.find(x=>x.id===id);
+  if(!p)return;
+  const item=document.createElement('p');
+  item.textContent=p.name+' - $'+p.price;
+  box.appendChild(item);
+ });
+ const total=cart.reduce((sum,id)=>{
+  const p=products.find(x=>x.id===id);
+  return sum+(Number(p?.price)||0);
+ },0);
+ const totalText=document.createElement('h3');
+ totalText.textContent='Total: $'+total.toFixed(2);
+ box.appendChild(totalText);
+}
+
+function showPage(page,button){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(page).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(button)button.classList.add('active');
+ if(page==='cart')renderCart();
+}
+
+init();
+</script>
 </body>
 </html>
